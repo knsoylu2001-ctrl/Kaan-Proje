@@ -1,0 +1,111 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+  <title>PhotoArtWork</title>
+  <meta name="description" content="website description" />
+  <meta name="keywords" content="website keywords, website keywords" />
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <!-- stylesheets -->
+  <link href="css/style.css" rel="stylesheet" type="text/css" />
+  <link href="css/light.css" rel="stylesheet" type="text/css" />
+  <!-- modernizr enables HTML5 elements and feature detects -->
+  <script type="text/javascript" src="js/modernizr-1.5.min.js"></script>
+</head>
+
+<body>
+  <div id="main">
+
+    <!-- begin header -->
+    <header>
+      <div id="logo"><h1>Kaan Nuri <a href="#">Soylu</a></h1></div>
+      <nav>
+        <ul class="sf-menu" id="nav">
+          <li><a href="index.html">anasayfa</a></li>
+          <li><a href="about.html">hakkımda</a></li>
+          <li><a href="#">projeler/galeri</a>
+            <ul>
+              <li><a href="portfolio_one.html">projeler</a></li>
+              <li><a href="portfolio_two.html">galeri</a></li>
+            </ul>
+          </li>
+        
+          <li class="selected"><a href="contact.html">iletişim</a></li>
+          <li><a href="#" id="langToggle" onclick="toggleLanguage(); return false;">TR/EN</a></li>
+        </ul>
+      </nav>
+    </header>
+    <!-- end header -->
+
+    <!-- begin content -->
+    <div id="site_content">
+      <div id="left_content">
+        <h1>İletişim</h1>
+        <p>Merhaba, bu iletişim formu aracılığıyla benimle iletişime geçin.</p>
+        
+        <form id="contact" method="post" onsubmit="return sendEmail(event)">
+          <div class="form_settings">
+            <p><span>Ad</span><input class="contact" type="text" id="name" name="name" required /></p>
+            <p><span>Email Adresi</span><input class="contact" type="email" id="email" name="email" required /></p>
+            <p><span>Mesaj</span><textarea class="contact textarea" rows="5" cols="50" id="message" name="message" required></textarea></p>
+            <p style="padding-top: 15px"><span>&nbsp;</span><input class="submit" type="submit" value="send" /></p>
+          </div>
+        </form>
+        
+        <div id="contact-result" style="margin-top: 20px; display: none; padding: 10px; background-color: #e8f4f8; border: 1px solid #4db8e8; border-radius: 5px; color: #0066cc;"></div>
+        <!-- Business/contact details -->
+        <div id="contact-details" style="margin-top:18px; padding:12px; background:#f7f7f7; border:1px solid #ddd; border-radius:4px;">
+          <p style="margin:0 0 6px 0;"><strong>Adres:</strong> Çankaya, 07080 Kepez/Antalya</p>
+          <p style="margin:0 0 6px 0;"><strong>Telefon:</strong> <a href="tel:+905011364107">+90 501 136 4107</a></p>
+          <p style="margin:0; font-size:0.95em; color:#666;">Pazartesi - Cuma, 09:00 - 18:00</p>
+        </div>
+      </div>
+    </div>
+    <!-- end content -->
+
+    <!-- begin footer -->
+    <footer>
+      <p>Tüm hakları sakldıdır &copy;  <a href="http://www.css3templates.co.uk">Design from css3templates.co.uk</a>.</p>
+    </footer>
+    <!-- end footer -->
+
+  </div>
+  <!-- javascript at the bottom for fast page loading -->
+  <script type="text/javascript" src="js/jquery.min.js"></script>
+  <script type="text/javascript" src="js/translate.js"></script>
+  <script type="text/javascript" src="js/jquery.easing-sooper.js"></script>
+  <script type="text/javascript" src="js/jquery.sooperfish.js"></script>
+  <!-- initialise sooperfish menu -->
+  <script type="text/javascript">
+    $(document).ready(function() {
+      $('ul.sf-menu').sooperfish();
+    });
+  </script>
+  
+  <script type="text/javascript">
+    function sendEmail(e) {
+      e.preventDefault();
+      
+      var name = document.getElementById('name').value;
+      var email = document.getElementById('email').value;
+      var message = document.getElementById('message').value;
+      
+      // Email gönder (mailto)
+      var mailtoLink = 'mailto:knsoylu2001@gmail.com?subject=Sitemden iletişim: ' + encodeURIComponent(name) + '&body=' + encodeURIComponent('Gönderen: ' + name + '\nEmail: ' + email + '\n\nMesaj:\n' + message);
+      window.location.href = mailtoLink;
+      
+      // Kullanıcıya mesaj göster
+      document.getElementById('contact-result').style.display = 'block';
+      document.getElementById('contact-result').textContent = 'Teşekkür ederim! Email uygulaması açılacak. Mesajınız gönderilecek.';
+      
+      // Formu temizle
+      setTimeout(function() {
+        document.getElementById('contact').reset();
+        document.getElementById('contact-result').style.display = 'none';
+      }, 3000);
+      
+      return false;
+    }
+  </script>
+</body>
+</html>
